@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "todoservice"
+dynamic = ["version"]
+description = 'Simple service for interview'
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "sriapul", email = "sridharjayapaul@gmail.com" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+    "fastapi",
+    "sqlmodel",
+    "uvicorn"
+]
+
+[project.urls]
+Documentation = "https://github.com/sriapul/todoservice#readme"
+Issues = "https://github.com/sriapul/todoservice/issues"
+Source = "https://github.com/sriapul/todoservice"
+
+[tool.hatch.version]
+path = "src/todoservice/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/todoservice tests}"
+
+[tool.hatch.envs.dev.scripts]
+server = "uvicorn src.todoservice.main:app --reload"
+
+[tool.coverage.run]
+source_pkgs = ["todoservice", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/todoservice/__about__.py",
+]
+
+[tool.coverage.paths]
+todoservice = ["src/todoservice", "*/todoservice/src/todoservice"]
+tests = ["tests", "*/todoservice/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
